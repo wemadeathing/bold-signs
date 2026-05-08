@@ -1,7 +1,9 @@
 ---
 ---
 
-<section class="relative flex min-h-screen items-center bg-paper pt-16">
+<section id="hero-section" class="relative flex min-h-screen items-center bg-paper pt-16">
+  <canvas id="hero-canvas" class="pointer-events-none absolute inset-0" aria-hidden="true"></canvas>
+
   <div class="container-wide relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-10 text-center md:py-12">
     <div class="reveal">
       <h1 class="display-tight hero-title mx-auto max-w-[14ch]">
@@ -17,6 +19,48 @@
     [ Scroll ]
   </a>
 </section>
+
+<script>
+  const section = document.getElementById('hero-section') as HTMLElement;
+  const canvas  = document.getElementById('hero-canvas') as HTMLCanvasElement;
+
+  if (section && canvas) {
+    const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+
+    const SPACING = 32;
+    let cssW = 0, cssH = 0;
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      cssW = section.clientWidth;
+      cssH = section.clientHeight;
+      canvas.width  = cssW * dpr;
+      canvas.height = cssH * dpr;
+      canvas.style.width  = cssW + 'px';
+      canvas.style.height = cssH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawDots();
+    }
+
+    function drawDots() {
+      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.fillStyle = 'rgba(17,17,17,0.22)';
+      const ox = ((cssW % SPACING) / 2) + SPACING / 2;
+      const oy = ((cssH % SPACING) / 2) + SPACING / 2;
+      for (let x = ox; x < cssW; x += SPACING) {
+        for (let y = oy; y < cssH; y += SPACING) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(section);
+    resize();
+  }
+</script>
 
 <style>
   .hero-title {
@@ -40,6 +84,5 @@
         font-size: clamp(3rem, 13.5vw, 4.5rem);
       }
     }
-
   }
 </style>
