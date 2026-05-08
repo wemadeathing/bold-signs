@@ -1,0 +1,45 @@
+---
+---
+
+<section class="relative flex min-h-screen items-center bg-paper pt-16">
+  <div class="container-wide relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-10 text-center md:py-12">
+    <div class="reveal">
+      <h1 class="display-tight hero-title mx-auto max-w-[14ch]">
+        We bring brands into the real world.
+      </h1>
+      <p class="mono-label mx-auto mt-6 max-w-[34rem]">
+        A design-led signage studio. Every colour, line, and detail considered.
+      </p>
+    </div>
+  </div>
+
+  <a href="#intro" class="mono-label absolute bottom-8 left-1/2 -translate-x-1/2 text-ink/80">
+    [ Scroll ]
+  </a>
+</section>
+
+<style>
+  .hero-title {
+    font-size: clamp(5rem, 12vw, 10.75rem);
+  }
+
+  @media (max-height: 760px) and (min-width: 768px) {
+    .hero-title {
+      font-size: clamp(4.75rem, 9.2vw, 7.5rem);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-title {
+      max-width: 12.5ch;
+      font-size: clamp(3.25rem, 16vw, 5.4rem);
+    }
+
+    @media (max-height: 720px) {
+      .hero-title {
+        font-size: clamp(3rem, 13.5vw, 4.5rem);
+      }
+    }
+
+  }
+</style>

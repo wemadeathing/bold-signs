@@ -1,0 +1,42 @@
+export const services = [
+  {
+    id: 'brand-translation',
+    title: 'Brand Translation & Design',
+    previewTitle: 'Brand Design',
+    description: 'We ensure your brand identity is handled with precision before anything gets built. Colour, typography, proportion — all considered.',
+    shortDescription: 'Brand fidelity before anything gets made.',
+    icon: 'palette',
+  },
+  {
+    id: 'signage-systems',
+    title: 'Signage Systems & Wayfinding',
+    previewTitle: 'Signage Systems',
+    description: 'Clear, confident signage that guides people and reinforces your brand at every touchpoint.',
+    shortDescription: 'Directional systems with brand discipline.',
+    icon: 'route',
+  },
+  {
+    id: 'fabrication',
+    title: 'Fabrication',
+    previewTitle: 'Fabrication',
+    description: 'Clean finishes and strong builds using quality materials chosen to match your brand standards.',
+    shortDescription: 'Quality materials, precise finishes.',
+    icon: 'tools',
+  },
+  {
+    id: 'installation',
+    title: 'Installation',
+    previewTitle: 'Installation',
+    description: 'Precise and professional execution. Done properly, with care and attention.',
+    shortDescription: 'Professional execution on site.',
+    icon: 'bolt',
+  },
+  {
+    id: 'consultation',
+    title: 'Consultation & Planning',
+    previewTitle: 'Consultation',
+    description: 'We help you think through the full scope before any production begins.',
+    shortDescription: 'A clear plan before production starts.',
+    icon: 'notes',
+  },
+];

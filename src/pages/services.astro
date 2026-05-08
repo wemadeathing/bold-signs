@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CTASection from '../components/CTASection.astro';
+import { services } from '../data/services';
+---
+
+<BaseLayout
+  title="Bold Signs | Services | Signage Studio South Africa"
+  description="Explore Bold Signs services for brand translation, signage systems, fabrication, installation, and planning across South Africa."
+  canonical="https://boldsigns.co.za/services/"
+>
+  <section class="bg-paper pb-16 pt-28 md:pb-24 md:pt-36">
+    <div class="container-narrow reveal">
+      <p class="section-kicker mb-8">Services</p>
+      <h1 class="display-tight text-[clamp(4.8rem,15vw,13rem)]">
+        We translate your brand into real-world experiences.
+      </h1>
+      <p class="mono-label mt-8 max-w-3xl text-ink/70">
+        From first brand conversation to final installation, every decision is shaped around clarity, craft, and brand fidelity.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper pb-16 md:pb-24">
+    <div class="container-wide reveal">
+      <div class="grid gap-0 overflow-hidden border-y border-ink/10">
+        {services.map((service, index) => (
+          <article class={`stagger-item grid gap-6 px-0 py-8 md:grid-cols-[112px_1fr] md:gap-10 md:px-4 ${index % 2 === 1 ? 'bg-warmWhite/35' : 'bg-transparent'}`}>
+            <div class="grid h-16 w-16 place-items-center rounded-full bg-gold/20 text-ink md:h-20 md:w-20">
+              <Icon name={service.icon} class="h-8 w-8" />
+            </div>
+            <div class="max-w-4xl">
+              <div class="flex items-center gap-4">
+                <span class="mono-label text-[0.75rem]">{String(index + 1).padStart(2, '0')}</span>
+                <h2 class="display-tight text-4xl md:text-6xl">{service.title}</h2>
+              </div>
+              <p class="mono-label mt-5 max-w-3xl text-[0.75rem] text-ink/70">{service.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps full />
+  <CTASection />
+</BaseLayout>

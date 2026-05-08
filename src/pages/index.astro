@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
+import ServicesPreview from '../components/ServicesPreview.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CTASection from '../components/CTASection.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Bold Signs',
+  description: 'Design-led signage studio in South Africa',
+  areaServed: 'South Africa',
+  url: 'https://boldsigns.co.za',
+};
+---
+
+<BaseLayout
+  title="Bold Signs | Home | Signage Studio South Africa"
+  description="Design-led signage studio in South Africa bringing brands into the real world with considered design, fabrication, and installation."
+  canonical="https://boldsigns.co.za/"
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <LogoMarquee />
+
+  <section id="intro" class="bg-paper py-16 md:py-24">
+    <div class="container-wide reveal text-center">
+      <p class="section-kicker mb-10">Creative signage studio building premium brand spaces</p>
+      <blockquote class="mx-auto max-w-6xl">
+        <p class="display-tight text-[clamp(4rem,12vw,10rem)]">
+          We started in design. That means we see things differently.
+        </p>
+      </blockquote>
+      <div class="mx-auto mt-12 grid max-w-5xl gap-4 text-left md:grid-cols-2">
+        <p>
+          Bold Signs begins with design thinking before fabrication. We look at how a brand should feel in a space, then translate that into colour, scale, material, placement, and finish.
+        </p>
+        <p>
+          That discipline comes from a heritage shaped by brand work, including Cadbury design experience. It means we care about fidelity: the way a curve lands, the way a colour holds, and the way every sign reinforces the brand behind it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ServicesPreview />
+  <WorkGrid preview />
+  <ProcessSteps />
+  <Testimonials />
+  <CTASection />
+</BaseLayout>

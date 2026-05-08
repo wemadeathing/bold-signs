@@ -1,0 +1,23 @@
+---
+interface Props {
+  name: string;
+  category: string;
+  description?: string;
+  tall?: boolean;
+}
+
+const { name, category, description, tall = false } = Astro.props;
+---
+
+<article class="group block">
+  <div class={`placeholder-media ${tall ? 'aspect-[4/5]' : 'aspect-[4/3]'} w-full overflow-hidden`}>
+    <span class="relative z-10">Photography — {name}</span>
+  </div>
+  <div class="mt-3 grid grid-cols-[1fr_auto] gap-3">
+    <div>
+      <h3 class="display-tight text-4xl md:text-5xl">{name}</h3>
+      {description && <p class="mono-label mt-2 max-w-xl text-[0.75rem] text-ink/70">{description}</p>}
+    </div>
+    <span class="mono-label mt-1 shrink-0 text-[0.75rem]">{category}</span>
+  </div>
+</article>

@@ -1,0 +1,40 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+
+interface Props {
+  preview?: boolean;
+}
+
+const { preview = true } = Astro.props;
+const visibleProjects = preview ? projects.slice(0, 3) : projects;
+---
+
+<section class="bg-paper py-16 md:py-24">
+  <div class="container-wide reveal">
+    <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="section-kicker mb-5">Portfolio</p>
+        <h2 class="display-tight text-[clamp(4.5rem,13vw,11rem)]">{preview ? 'Selected projects' : 'Project grid'}</h2>
+      </div>
+      {preview && (
+        <a class="mono-label transition-opacity hover:opacity-55" href="/work/">
+          See all work →
+        </a>
+      )}
+    </div>
+
+    <div class={preview ? 'grid gap-10 lg:grid-cols-3' : 'grid gap-x-8 gap-y-14 lg:grid-cols-2'}>
+      {visibleProjects.map((project, index) => (
+        <div class="stagger-item">
+          <ProjectCard
+            name={project.name}
+            category={project.category}
+            description={preview ? undefined : project.description}
+            tall={!preview && index % 3 === 1}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

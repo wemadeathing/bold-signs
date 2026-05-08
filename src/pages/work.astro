@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import CTASection from '../components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Bold Signs | Work | Signage Studio South Africa"
+  description="View selected Bold Signs projects, including office signage, retail rollouts, wayfinding systems, and brand signage in South Africa."
+  canonical="https://boldsigns.co.za/work/"
+>
+  <section class="bg-paper pb-12 pt-28 md:pb-16 md:pt-36">
+    <div class="container-narrow reveal text-center">
+      <p class="section-kicker mb-8">Work</p>
+      <h1 class="display-tight text-[clamp(5rem,18vw,15rem)]">Selected Projects</h1>
+      <p class="mono-label mx-auto mt-8 max-w-2xl text-ink/70">
+        Design-led signage for brands that care about the details.
+      </p>
+    </div>
+  </section>
+
+  <WorkGrid preview={false} />
+  <CTASection headline="Let's build your next project." />
+</BaseLayout>

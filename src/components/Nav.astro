@@ -1,0 +1,82 @@
+---
+const whatsappHref = 'https://wa.me/27000000000?text=Hi%20Bold%20Signs%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
+  { href: '/work/', label: 'Work' },
+];
+---
+
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <nav class="container-wide flex min-h-[64px] items-center justify-between" aria-label="Primary navigation">
+    <a href="/" class="mono-label leading-none">BOLD SIGNS</a>
+
+    <div class="hidden items-center gap-8 md:flex">
+      {links.map((link) => (
+        <a class="mono-label text-[0.75rem] transition-opacity hover:opacity-55" href={link.href}>{link.label}</a>
+      ))}
+      <a class="button button-dark" href={whatsappHref}>Let's talk</a>
+    </div>
+
+    <button
+      id="menu-toggle"
+      class="mono-label grid min-h-11 min-w-16 place-items-center md:hidden"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="pointer-events-none fixed inset-0 z-[-1] flex translate-y-[-8px] flex-col justify-center bg-ink px-4 text-paper opacity-0 transition duration-300 md:hidden" hidden>
+    <div class="space-y-8">
+      {links.map((link) => (
+        <a class="display-tight block text-[5rem]" href={link.href}>{link.label}</a>
+      ))}
+      <a class="button button-gold mt-8 w-full" href={whatsappHref}>Let's Talk</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById('site-nav');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  const setNavState = () => {
+    if (!nav) return;
+    nav.classList.toggle('bg-paper/90', window.scrollY > 12);
+    nav.classList.toggle('backdrop-blur-sm', window.scrollY > 12);
+  };
+
+  const closeMenu = () => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    menu.classList.add('pointer-events-none', 'translate-y-[-8px]', 'opacity-0');
+    document.documentElement.classList.remove('overflow-hidden');
+    window.setTimeout(() => menu.setAttribute('hidden', ''), 300);
+  };
+
+  const openMenu = () => {
+    if (!toggle || !menu) return;
+    menu.removeAttribute('hidden');
+    requestAnimationFrame(() => {
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+      menu.classList.remove('pointer-events-none', 'translate-y-[-8px]', 'opacity-0');
+      document.documentElement.classList.add('overflow-hidden');
+    });
+  };
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  setNavState();
+  window.addEventListener('scroll', setNavState, { passive: true });
+</script>

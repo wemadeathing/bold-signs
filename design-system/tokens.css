@@ -1,0 +1,24 @@
+:root {
+  --font-heading: Boldonse, sans-serif;
+  --font-body: Boldonse, sans-serif;
+  --space-1: 2px;
+  --space-2: 3px;
+  --space-3: 4px;
+  --space-4: 6px;
+  --space-5: 8px;
+  --space-6: 10px;
+  --space-7: 12px;
+  --space-8: 16px;
+  --space-9: 17.6px;
+  --space-10: 20px;
+  --space-11: 24px;
+  --space-12: 45px;
+  --space-13: 51.2px;
+  --space-14: 80px;
+  --space-15: 160px;
+  --space-16: 208px;
+  --space-17: 224px;
+  --space-18: 250px;
+  --space-19: 310.984px;
+  --space-20: 1057.5px;
+}

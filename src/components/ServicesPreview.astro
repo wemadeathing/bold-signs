@@ -1,0 +1,28 @@
+---
+import ServiceCard from './ServiceCard.astro';
+import { services } from '../data/services';
+
+const previewServices = services.slice(0, 4);
+---
+
+<section class="bg-paper py-16 md:py-24">
+  <div class="container-wide reveal">
+    <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="section-kicker mb-5">Services</p>
+        <h2 class="display-tight text-[clamp(4.5rem,13vw,11rem)]">What we do</h2>
+      </div>
+      <a class="mono-label transition-opacity hover:opacity-55" href="/services/">
+        See all services →
+      </a>
+    </div>
+
+    <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {previewServices.map((service) => (
+        <div class="stagger-item">
+          <ServiceCard title={service.previewTitle} description={service.shortDescription} icon={service.icon} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
