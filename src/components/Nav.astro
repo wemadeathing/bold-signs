@@ -7,7 +7,7 @@ const links = [
 ];
 ---
 
-<header id="site-nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50 text-ink transition-all duration-300">
   <nav class="container-wide flex min-h-[64px] items-center justify-between" aria-label="Primary navigation">
     <a href="/" class="mono-label leading-none">BOLD SIGNS</a>
 
@@ -47,8 +47,9 @@ const links = [
 
   const setNavState = () => {
     if (!nav) return;
-    nav.classList.toggle('bg-paper/90', window.scrollY > 12);
-    nav.classList.toggle('backdrop-blur-sm', window.scrollY > 12);
+    const scrolled = window.scrollY > 12;
+    nav.classList.toggle('bg-paper/90', scrolled);
+    nav.classList.toggle('backdrop-blur-sm', scrolled);
   };
 
   const closeMenu = () => {

@@ -1,9 +1,9 @@
 export const testimonials = [
   {
-    quote: "Bold Signs understood our brand better than any supplier we've worked with. The office rebrand came out exactly as we imagined — possibly better.",
-    name: "Thandi M.",
-    role: "Brand Manager",
-    company: "Client Company",
+    quote: "We've had a great experience working with Bold Signs. Their team is quick, professional and reliable. They printed and installed vinyl stickers for our outdoor A-frames with excellent attention to detail – final results are always neat, clean and high-quality.",
+    name: "Gideon Nel",
+    role: "Platō Coffee",
+    company: "",
   },
   {
     quote: "Ronnie and the team brought real design thinking to our retail rollout. The precision and care in execution was evident in every sign.",

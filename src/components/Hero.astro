@@ -1,34 +1,120 @@
 ---
+const cards = [
+  { src: '/images/signage/outdoor.png', alt: 'Billboard signage'  },
+  { src: '/images/signage/sign.png',    alt: 'Shop signage'       },
+  { src: '/images/signage/vynil.png',   alt: 'Vinyl graphics'     },
+  { src: '/images/signage/vehicle.png', alt: 'Vehicle branding'   },
+  { src: '/images/signage/window.png',  alt: 'Window graphics'    },
+];
 ---
 
-<section id="hero-section" class="relative flex min-h-screen items-center bg-paper pt-16">
-  <canvas id="hero-canvas" class="pointer-events-none absolute inset-0" aria-hidden="true"></canvas>
+<section id="hero-section" class="relative flex min-h-screen flex-col overflow-hidden bg-paper pt-16">
 
-  <div class="container-wide relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-10 text-center md:py-12">
-    <div class="reveal">
-      <h1 class="display-tight hero-title mx-auto max-w-[14ch]">
-        We bring brands into the real world.
-      </h1>
-      <p class="mono-label mx-auto mt-6 max-w-[34rem]">
-        A design-led signage studio. Every colour, line, and detail considered.
-      </p>
-    </div>
+  <canvas id="hero-canvas" class="pointer-events-none absolute inset-0 z-0" aria-hidden="true"></canvas>
+
+  <div class="relative z-10 flex flex-1 flex-col items-center justify-center py-10 text-center">
+    <p id="hero-kicker" class="section-kicker mb-6 text-ink/35">Signage & Branding Studio</p>
+    <h1 id="hero-heading" class="display-tight hero-title mx-auto max-w-[14ch] text-ink">
+      We bring brands into the real world.
+    </h1>
+    <p id="hero-sub" class="mono-label mx-auto mt-7 max-w-lg text-ink/50">
+      A design-led signage studio. Every colour, line, and detail considered.
+    </p>
   </div>
 
-  <a href="#intro" class="mono-label absolute bottom-8 left-1/2 -translate-x-1/2 text-ink/80">
-    [ Scroll ]
-  </a>
+  <div id="hero-dock" class="relative z-10 flex w-full items-end" aria-hidden="true">
+    {cards.map(({ src, alt }, i) => (
+      <div class="dock-card overflow-hidden">
+        <img src={src} alt={alt} class="h-full w-full object-cover" draggable="false" loading={i === 0 ? 'eager' : 'lazy'} />
+      </div>
+    ))}
+  </div>
+
 </section>
 
 <script>
-  const section = document.getElementById('hero-section') as HTMLElement;
-  const canvas  = document.getElementById('hero-canvas') as HTMLCanvasElement;
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
 
+  const dockEl    = document.getElementById('hero-dock') as HTMLElement;
+  const dockCards = gsap.utils.toArray<HTMLElement>('.dock-card');
+  const heading   = document.getElementById('hero-heading');
+  const kicker    = document.getElementById('hero-kicker');
+  const sub       = document.getElementById('hero-sub');
+
+  const MAX_SCALE = 1.28;
+  const SPREAD    = 180; // px influence radius
+
+  // ── Load-in ───────────────────────────────────────────────────────────────
+  gsap.set(dockCards, { y: 90, opacity: 0 });
+  gsap.set([kicker, heading, sub], { opacity: 0, y: 18 });
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+  tl.to(dockCards, {
+    y: 0,
+    opacity: 1,
+    duration: 1.0,
+    stagger: { each: 0.08, from: 'center' },
+  })
+  .to(kicker,  { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.7')
+  .to(heading, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.45')
+  .to(sub,     { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.42')
+  .call(() => {
+    gsap.to(dockCards, {
+      scrollTrigger: {
+        trigger: '#hero-section',
+        start: 'top top',
+        end: '+=45%',
+        scrub: 1,
+      },
+      y: 110,
+      opacity: 0,
+      ease: 'none',
+    });
+  });
+
+  // ── Dock magnification ────────────────────────────────────────────────────
+  dockEl.addEventListener('mousemove', (e: MouseEvent) => {
+    dockCards.forEach((card) => {
+      const rect   = card.getBoundingClientRect();
+      const center = rect.left + rect.width / 2;
+      const dist   = Math.abs(e.clientX - center);
+      const scale  = dist < SPREAD
+        ? gsap.utils.mapRange(0, SPREAD, MAX_SCALE, 1, dist)
+        : 1;
+      // Higher scale = higher z-index so hovered card always surfaces on top
+      gsap.to(card, { scale, zIndex: Math.round(scale * 10), duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
+    });
+  });
+
+  dockEl.addEventListener('mouseleave', () => {
+    gsap.to(dockCards, { scale: 1, zIndex: 1, duration: 0.45, ease: 'power2.inOut', overwrite: 'auto' });
+  });
+</script>
+
+<script>
+  // ── Dot grid ──────────────────────────────────────────────────────────────
+  const section = document.getElementById('hero-section') as HTMLElement;
+  const canvas  = document.getElementById('hero-canvas')  as HTMLCanvasElement;
   if (section && canvas) {
     const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
-
     const SPACING = 32;
     let cssW = 0, cssH = 0;
+
+    function drawDots() {
+      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.fillStyle = 'rgba(17,17,17,0.12)';
+      const ox = ((cssW % SPACING) / 2) + SPACING / 2;
+      const oy = ((cssH % SPACING) / 2) + SPACING / 2;
+      for (let x = ox; x < cssW; x += SPACING)
+        for (let y = oy; y < cssH; y += SPACING) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+    }
 
     function resize() {
       const dpr = window.devicePixelRatio || 1;
@@ -42,47 +128,39 @@
       drawDots();
     }
 
-    function drawDots() {
-      ctx.clearRect(0, 0, cssW, cssH);
-      ctx.fillStyle = 'rgba(17,17,17,0.22)';
-      const ox = ((cssW % SPACING) / 2) + SPACING / 2;
-      const oy = ((cssH % SPACING) / 2) + SPACING / 2;
-      for (let x = ox; x < cssW; x += SPACING) {
-        for (let y = oy; y < cssH; y += SPACING) {
-          ctx.beginPath();
-          ctx.arc(x, y, 1, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    }
-
-    const ro = new ResizeObserver(resize);
-    ro.observe(section);
+    new ResizeObserver(resize).observe(section);
     resize();
   }
 </script>
 
 <style>
+  /* ── Dock strip ──────────────────────────────────────────────────────── */
+  #hero-dock {
+    height: clamp(150px, 20vh, 220px);
+  }
+
+  .dock-card {
+    flex: 1 1 0;
+    height: 100%;
+    position: relative;
+    transform-origin: bottom center;
+    will-change: transform, opacity;
+    cursor: pointer;
+  }
+
+  /* ── Heading ─────────────────────────────────────────────────────────── */
   .hero-title {
-    font-size: clamp(5rem, 12vw, 10.75rem);
+    font-size: clamp(4rem, 11vw, 10rem);
   }
 
   @media (max-height: 760px) and (min-width: 768px) {
-    .hero-title {
-      font-size: clamp(4.75rem, 9.2vw, 7.5rem);
-    }
+    .hero-title { font-size: clamp(3.5rem, 8.5vw, 7rem); }
   }
 
+  /* ── Mobile ──────────────────────────────────────────────────────────── */
   @media (max-width: 767px) {
-    .hero-title {
-      max-width: 12.5ch;
-      font-size: clamp(3.25rem, 16vw, 5.4rem);
-    }
-
-    @media (max-height: 720px) {
-      .hero-title {
-        font-size: clamp(3rem, 13.5vw, 4.5rem);
-      }
-    }
+    #hero-dock { height: clamp(100px, 18vh, 150px); }
+    .dock-card:nth-child(n+4) { display: none; }
+    .hero-title { font-size: clamp(3rem, 14vw, 5rem); }
   }
 </style>

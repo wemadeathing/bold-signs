@@ -1,19 +1,27 @@
 ---
-import Icon from './Icon.astro';
-
 interface Props {
   title: string;
   description: string;
-  icon: string;
+  image?: string;
 }
 
-const { title, description, icon } = Astro.props;
+const { title, description, image } = Astro.props;
 ---
 
-<article class="min-h-[230px] rounded bg-ink p-5 text-paper">
-  <div class="mb-8 grid h-11 w-11 place-items-center rounded-full border border-current text-current">
-    <Icon name={icon} class="h-6 w-6" />
+<article class="overflow-hidden rounded bg-ink text-paper">
+  {image && (
+    <div class="aspect-[4/3] overflow-hidden">
+      <img
+        src={image}
+        alt={title}
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        loading="lazy"
+        draggable="false"
+      />
+    </div>
+  )}
+  <div class="p-5" class:list={[{ 'min-h-[180px]': !image }]}>
+    <h3 class="display-tight text-4xl">{title}</h3>
+    <p class="mono-label mt-4 text-[0.75rem] opacity-60">{description}</p>
   </div>
-  <h3 class="display-tight text-4xl">{title}</h3>
-  <p class="mono-label mt-5 text-[0.75rem] opacity-70">{description}</p>
 </article>

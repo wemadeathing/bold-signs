@@ -6,6 +6,7 @@ export const services = [
     description: 'We ensure your brand identity is handled with precision before anything gets built. Colour, typography, proportion — all considered.',
     shortDescription: 'Brand fidelity before anything gets made.',
     icon: 'palette',
+    image: '/images/services/brand.png',
   },
   {
     id: 'signage-systems',
@@ -14,6 +15,7 @@ export const services = [
     description: 'Clear, confident signage that guides people and reinforces your brand at every touchpoint.',
     shortDescription: 'Directional systems with brand discipline.',
     icon: 'route',
+    image: '/images/services/signage.png',
   },
   {
     id: 'fabrication',
@@ -22,6 +24,7 @@ export const services = [
     description: 'Clean finishes and strong builds using quality materials chosen to match your brand standards.',
     shortDescription: 'Quality materials, precise finishes.',
     icon: 'tools',
+    image: '/images/services/fabrication.png',
   },
   {
     id: 'installation',
@@ -30,6 +33,7 @@ export const services = [
     description: 'Precise and professional execution. Done properly, with care and attention.',
     shortDescription: 'Professional execution on site.',
     icon: 'bolt',
+    image: '/images/services/install.png',
   },
   {
     id: 'consultation',
@@ -38,5 +42,6 @@ export const services = [
     description: 'We help you think through the full scope before any production begins.',
     shortDescription: 'A clear plan before production starts.',
     icon: 'notes',
+    image: '',
   },
 ];

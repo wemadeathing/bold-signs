@@ -16,7 +16,7 @@ import { testimonials } from '../data/testimonials';
           <p class="-mt-3 text-2xl font-medium leading-[1.05] tracking-[-0.03em] text-ink">{testimonial.quote}</p>
           <footer class="mt-8 border-t border-ink/15 pt-4">
             <p class="mono-label text-[0.75rem]">{testimonial.name}</p>
-            <p class="mono-label mt-1 text-[0.75rem] text-ink/55">{testimonial.role}, {testimonial.company}</p>
+            <p class="mono-label mt-1 text-[0.75rem] text-ink/55">{testimonial.role}{testimonial.company ? `, ${testimonial.company}` : ''}</p>
           </footer>
         </article>
       ))}
