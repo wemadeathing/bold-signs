@@ -41,7 +41,7 @@ const visibleProjects = preview ? projects.slice(0, 3) : projects;
 </section>
 
 <!-- Gallery modal -->
-<div id="gallery-overlay" class="fixed inset-0 z-[500] flex flex-col bg-ink opacity-0 pointer-events-none transition-opacity duration-300" aria-modal="true" role="dialog" aria-labelledby="gallery-modal-title" hidden>
+<div id="gallery-overlay" class="fixed inset-0 z-500 flex flex-col bg-ink opacity-0 pointer-events-none transition-opacity duration-300" aria-modal="true" role="dialog" aria-labelledby="gallery-modal-title" hidden>
   <div class="flex items-center justify-between border-b border-paper/15 px-6 py-4">
     <div>
       <p id="gallery-modal-category" class="mono-label text-[0.72rem] text-paper/50"></p>
@@ -72,7 +72,7 @@ const visibleProjects = preview ? projects.slice(0, 3) : projects;
     catEl.textContent   = category;
 
     imagesEl.innerHTML = gallery.map((src) =>
-      `<div class="aspect-[4/3] overflow-hidden bg-ink/50">
+      `<div class="aspect-4/3 overflow-hidden bg-ink/50">
         <img src="${src}" alt="${name}" class="h-full w-full object-cover" loading="lazy" draggable="false" />
       </div>`
     ).join('');

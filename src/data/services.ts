@@ -1,3 +1,10 @@
+import type { ImageMetadata } from 'astro';
+
+import brandImg from '../assets/images/services/brand.png';
+import signageImg from '../assets/images/services/signage.png';
+import fabricationImg from '../assets/images/services/fabrication.png';
+import installImg from '../assets/images/services/install.png';
+
 export const services = [
   {
     id: 'brand-translation',
@@ -6,7 +13,7 @@ export const services = [
     description: 'We ensure your brand identity is handled with precision before anything gets built. Colour, typography, proportion — all considered.',
     shortDescription: 'Brand fidelity before anything gets made.',
     icon: 'palette',
-    image: '/images/services/brand.png',
+    image: brandImg as ImageMetadata,
   },
   {
     id: 'signage-systems',
@@ -15,7 +22,7 @@ export const services = [
     description: 'Clear, confident signage that guides people and reinforces your brand at every touchpoint.',
     shortDescription: 'Directional systems with brand discipline.',
     icon: 'signpost',
-    image: '/images/services/signage.png',
+    image: signageImg as ImageMetadata,
   },
   {
     id: 'fabrication',
@@ -24,7 +31,7 @@ export const services = [
     description: 'Clean finishes and strong builds using quality materials chosen to match your brand standards.',
     shortDescription: 'Quality materials, precise finishes.',
     icon: 'wrench',
-    image: '/images/services/fabrication.png',
+    image: fabricationImg as ImageMetadata,
   },
   {
     id: 'installation',
@@ -33,7 +40,7 @@ export const services = [
     description: 'Precise and professional execution. Done properly, with care and attention.',
     shortDescription: 'Professional execution on site.',
     icon: 'settings',
-    image: '/images/services/install.png',
+    image: installImg as ImageMetadata,
   },
   {
     id: 'consultation',
@@ -42,6 +49,6 @@ export const services = [
     description: 'We help you think through the full scope before any production begins.',
     shortDescription: 'A clear plan before production starts.',
     icon: 'notes',
-    image: '',
+    image: undefined as ImageMetadata | undefined,
   },
 ];

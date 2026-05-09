@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTASection from '../components/CTASection.astro';
+import { Image, getImage } from 'astro:assets';
 import { workImages } from '../data/work-images';
+
+const lightboxImages = await Promise.all(
+  workImages.map(img => getImage({ src: img, format: 'webp', quality: 85, width: 1600 }))
+);
 ---
 
 <BaseLayout
@@ -19,22 +24,24 @@ import { workImages } from '../data/work-images';
   <section class="bg-paper pb-20 pt-8">
     <div class="container-wide">
       <div id="work-grid" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {workImages.map((src, i) => (
+        {workImages.map((img, i) => (
           <div
             class="work-image group cursor-pointer overflow-hidden"
             data-index={i}
-            data-src={src}
+            data-src={lightboxImages[i].src}
             role="button"
             tabindex="0"
             aria-label="View image"
           >
-            <div class="aspect-[4/3] overflow-hidden bg-ink/5">
-              <img
-                src={src}
+            <div class="aspect-4/3 overflow-hidden bg-ink/5">
+              <Image
+                src={img}
                 alt="Bold Signs project"
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading={i < 6 ? 'eager' : 'lazy'}
                 draggable="false"
+                widths={[400, 800, 1200]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
             </div>
           </div>
@@ -46,7 +53,7 @@ import { workImages } from '../data/work-images';
   <!-- Lightbox -->
   <div
     id="lightbox"
-    class="fixed inset-0 z-[600] flex flex-col bg-ink opacity-0 pointer-events-none"
+    class="fixed inset-0 z-600 flex flex-col bg-ink opacity-0 pointer-events-none"
     hidden
     aria-modal="true"
     role="dialog"

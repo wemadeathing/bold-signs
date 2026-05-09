@@ -1,10 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+import outdoorImg from '../assets/images/signage/outdoor.png';
+import signImg from '../assets/images/signage/sign.png';
+import vynilImg from '../assets/images/signage/vynil.png';
+import vehicleImg from '../assets/images/signage/vehicle.png';
+import windowImg from '../assets/images/signage/window.png';
+
 const cards = [
-  { src: '/images/signage/outdoor.png', alt: 'Billboard signage'  },
-  { src: '/images/signage/sign.png',    alt: 'Shop signage'       },
-  { src: '/images/signage/vynil.png',   alt: 'Vinyl graphics'     },
-  { src: '/images/signage/vehicle.png', alt: 'Vehicle branding'   },
-  { src: '/images/signage/window.png',  alt: 'Window graphics'    },
+  { src: outdoorImg, alt: 'Billboard signage'  },
+  { src: signImg,    alt: 'Shop signage'       },
+  { src: vynilImg,   alt: 'Vinyl graphics'     },
+  { src: vehicleImg, alt: 'Vehicle branding'   },
+  { src: windowImg,  alt: 'Window graphics'    },
 ];
 ---
 
@@ -25,7 +32,15 @@ const cards = [
   <div id="hero-dock" class="relative z-10 flex w-full items-end" aria-hidden="true">
     {cards.map(({ src, alt }, i) => (
       <div class="dock-card overflow-hidden">
-        <img src={src} alt={alt} class="h-full w-full object-cover" draggable="false" loading={i === 0 ? 'eager' : 'lazy'} />
+        <Image
+          src={src}
+          alt={alt}
+          class="h-full w-full object-cover"
+          draggable="false"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          widths={[400, 700]}
+          sizes="(max-width: 767px) 33vw, 20vw"
+        />
       </div>
     ))}
   </div>
@@ -52,15 +67,15 @@ const cards = [
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.to(dockCards, {
+  tl.to(kicker,  { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' })
+  .to(heading, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.3')
+  .to(sub,     { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.4')
+  .to(dockCards, {
     y: 0,
     opacity: 1,
     duration: 1.0,
     stagger: { each: 0.08, from: 'center' },
-  })
-  .to(kicker,  { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.7')
-  .to(heading, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.45')
-  .to(sub,     { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.42')
+  }, '-=0.25')
   .call(() => {
     gsap.to(dockCards, {
       scrollTrigger: {
