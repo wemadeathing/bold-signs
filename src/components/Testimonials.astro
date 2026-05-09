@@ -6,14 +6,14 @@ import { testimonials } from '../data/testimonials';
   <div class="container-wide reveal">
     <div class="mb-12 max-w-3xl">
       <p class="section-kicker mb-5">Proof</p>
-      <h2 class="display-tight text-[clamp(4.5rem,13vw,11rem)]">What clients say</h2>
+      <h2 class="display-tight text-[clamp(3rem,8.5vw,7.5rem)]">What clients say</h2>
     </div>
 
     <div class="grid gap-3 lg:grid-cols-3">
       {testimonials.map((testimonial) => (
         <article class="stagger-item rounded bg-warmWhite p-5">
           <span class="display-tight text-7xl leading-none text-ink">“</span>
-          <p class="-mt-3 text-2xl font-medium leading-[1.05] tracking-[-0.03em] text-ink">{testimonial.quote}</p>
+          <p class="-mt-3 text-lg font-medium leading-[1.05] tracking-[-0.03em] text-ink">{testimonial.quote}</p>
           <footer class="mt-8 border-t border-ink/15 pt-4">
             <p class="mono-label text-[0.75rem]">{testimonial.name}</p>
             <p class="mono-label mt-1 text-[0.75rem] text-ink/55">{testimonial.role}{testimonial.company ? `, ${testimonial.company}` : ''}</p>

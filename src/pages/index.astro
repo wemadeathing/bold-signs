@@ -12,15 +12,37 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Bold Signs',
-  description: 'Design-led signage studio in South Africa',
-  areaServed: 'South Africa',
+  description: 'Design-led signage studio in Cape Town bringing brands into the real world with considered design, fabrication, and installation.',
   url: 'https://boldsigns.co.za',
+  email: 'info@gotoprint.co.za',
+  telephone: '+27727239667',
+  image: 'https://boldsigns.co.za/images/og-placeholder.jpg',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cape Town',
+    addressRegion: 'Western Cape',
+    addressCountry: 'ZA',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Cape Town' },
+    { '@type': 'Country', name: 'South Africa' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Signage Services',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Brand Translation & Design' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Signage Systems & Wayfinding' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fabrication' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Installation' } },
+    ],
+  },
 };
 ---
 
 <BaseLayout
-  title="Bold Signs | Home | Signage Studio South Africa"
-  description="Design-led signage studio in South Africa bringing brands into the real world with considered design, fabrication, and installation."
+  title="Bold Signs | Signage Studio Cape Town, South Africa"
+  description="Bold Signs is a design-led signage studio in Cape Town. We translate brand identities into high-quality physical signage — from design and fabrication to professional installation."
   canonical="https://boldsigns.co.za/"
   jsonLd={jsonLd}
 >
@@ -31,7 +53,7 @@ const jsonLd = {
     <div class="container-wide reveal text-center">
       <p class="section-kicker mb-10">Creative signage studio building premium brand spaces</p>
       <blockquote class="mx-auto max-w-6xl">
-        <p class="display-tight text-[clamp(4rem,12vw,10rem)]">
+        <p class="display-tight text-[clamp(2.6rem,7.5vw,6.8rem)]">
           We started in design. That means we see things differently.
         </p>
       </blockquote>

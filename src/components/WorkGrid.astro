@@ -12,29 +12,93 @@ const visibleProjects = preview ? projects.slice(0, 3) : projects;
 
 <section class="bg-paper py-16 md:py-24">
   <div class="container-wide reveal">
-    <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-      <div>
-        <p class="section-kicker mb-5">Portfolio</p>
-        <h2 class="display-tight text-[clamp(4.5rem,13vw,11rem)]">{preview ? 'Selected projects' : 'Project grid'}</h2>
-      </div>
-      {preview && (
+    {preview && (
+      <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="section-kicker mb-5">Portfolio</p>
+          <h2 class="display-tight text-[clamp(3rem,8.5vw,7.5rem)]">Selected projects</h2>
+        </div>
         <a class="mono-label transition-opacity hover:opacity-55" href="/work/">
           See all work →
         </a>
-      )}
-    </div>
+      </div>
+    )}
 
-    <div class={preview ? 'grid gap-10 lg:grid-cols-3' : 'grid gap-x-8 gap-y-14 lg:grid-cols-2'}>
-      {visibleProjects.map((project, index) => (
+    <div id="project-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {visibleProjects.map((project) => (
         <div class="stagger-item">
           <ProjectCard
+            id={project.id}
             name={project.name}
             category={project.category}
-            description={preview ? undefined : project.description}
-            tall={!preview && index % 3 === 1}
+            cover={project.cover}
+            gallery={project.gallery}
           />
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<!-- Gallery modal -->
+<div id="gallery-overlay" class="fixed inset-0 z-[500] flex flex-col bg-ink opacity-0 pointer-events-none transition-opacity duration-300" aria-modal="true" role="dialog" aria-labelledby="gallery-modal-title" hidden>
+  <div class="flex items-center justify-between border-b border-paper/15 px-6 py-4">
+    <div>
+      <p id="gallery-modal-category" class="mono-label text-[0.72rem] text-paper/50"></p>
+      <h2 id="gallery-modal-title" class="display-tight mt-1 text-2xl text-paper"></h2>
+    </div>
+    <button id="gallery-close" class="mono-label grid h-11 w-11 place-items-center text-paper/70 hover:text-paper" aria-label="Close gallery">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <div id="gallery-images" class="grid flex-1 grid-cols-2 gap-1 overflow-y-auto p-1 md:grid-cols-3"></div>
+</div>
+
+<script>
+  const overlay   = document.getElementById('gallery-overlay') as HTMLElement;
+  const titleEl   = document.getElementById('gallery-modal-title') as HTMLElement;
+  const catEl     = document.getElementById('gallery-modal-category') as HTMLElement;
+  const imagesEl  = document.getElementById('gallery-images') as HTMLElement;
+  const closeBtn  = document.getElementById('gallery-close') as HTMLButtonElement;
+
+  function openGallery(card: HTMLElement) {
+    const name     = card.dataset.name ?? '';
+    const category = card.dataset.category ?? '';
+    const gallery  = JSON.parse(card.dataset.gallery ?? '[]') as string[];
+
+    titleEl.textContent = name;
+    catEl.textContent   = category;
+
+    imagesEl.innerHTML = gallery.map((src) =>
+      `<div class="aspect-[4/3] overflow-hidden bg-ink/50">
+        <img src="${src}" alt="${name}" class="h-full w-full object-cover" loading="lazy" draggable="false" />
+      </div>`
+    ).join('');
+
+    overlay.removeAttribute('hidden');
+    requestAnimationFrame(() => {
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+    });
+    document.documentElement.classList.add('overflow-hidden');
+  }
+
+  function closeGallery() {
+    overlay.classList.add('opacity-0', 'pointer-events-none');
+    document.documentElement.classList.remove('overflow-hidden');
+    setTimeout(() => overlay.setAttribute('hidden', ''), 300);
+  }
+
+  // Attach to all project cards (handles preview + full grid on same page)
+  document.querySelectorAll<HTMLElement>('[data-project-id]').forEach((card) => {
+    card.addEventListener('click', () => openGallery(card));
+    card.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGallery(card); }
+    });
+  });
+
+  closeBtn.addEventListener('click', closeGallery);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeGallery(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGallery(); });
+</script>

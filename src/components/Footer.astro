@@ -1,11 +1,13 @@
 ---
-const whatsappHref = 'https://wa.me/27000000000?text=Hi%20Bold%20Signs%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+const whatsappHref = 'https://wa.me/27727239667?text=Hi%20Bold%20Signs%2C%20I%27d%20like%20to%20discuss%20a%20project.';
 ---
 
 <footer class="bg-ink pb-6 pt-8 text-paper">
   <div class="container-wide grid gap-10 border-t border-paper/15 pt-8 md:grid-cols-[1fr_0.7fr_0.7fr_0.7fr]">
     <div>
-      <a href="/" class="mono-label text-paper">Bold Signs</a>
+      <a href="/" aria-label="Bold Signs — Home">
+        <img src="/images/logos/bold_signs_logo_black.svg" alt="Bold Signs" class="h-4 w-auto invert" />
+      </a>
       <p class="mono-label mt-4 max-w-sm text-[0.75rem] text-paper/60">
         Design-led signage for brands that care how they show up in the real world.
       </p>
@@ -24,21 +26,22 @@ const whatsappHref = 'https://wa.me/27000000000?text=Hi%20Bold%20Signs%2C%20I%27
       <h2 class="mono-label text-[0.75rem] text-gold">Contact</h2>
       <div class="mono-label mt-4 grid gap-2 text-[0.75rem] text-paper/72">
         <a class="hover:text-gold" href={whatsappHref}>WhatsApp</a>
-        <a class="hover:text-gold" href="mailto:hello@boldsigns.co.za">hello@boldsigns.co.za</a>
+        <a class="hover:text-gold" href="mailto:info@gotoprint.co.za">Send an email</a>
       </div>
     </div>
 
     <div>
       <h2 class="mono-label text-[0.75rem] text-gold">Location</h2>
-      <p class="mono-label mt-4 text-[0.75rem] text-paper/72">South Africa</p>
+      <p class="mono-label mt-4 text-[0.75rem] text-paper/72">Cape Town, South Africa</p>
     </div>
   </div>
 
   <div class="container-wide mt-14">
-    <p class="display-tight text-[20vw] leading-[0.78] text-paper">Bold Signs</p>
+    <img src="/images/logos/bold_signs_logo_black.svg" alt="Bold Signs" class="h-16 w-auto invert md:h-20" />
   </div>
 
-  <div class="container-wide mt-6 font-mono text-xs uppercase tracking-[0.18em] text-paper/42">
-    © 2025 Bold Signs. All rights reserved.
+  <div class="container-wide mt-6 flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-paper/40">
+    <span>© 2026 Bold Signs. All rights reserved.</span>
+    <a href="https://www.nasifsalaam.com" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-100">Website by NSF</a>
   </div>
 </footer>

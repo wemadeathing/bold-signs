@@ -1,23 +1,32 @@
 ---
 interface Props {
+  id: number;
   name: string;
   category: string;
-  description?: string;
-  tall?: boolean;
+  cover: string;
+  gallery: string[];
 }
 
-const { name, category, description, tall = false } = Astro.props;
+const { id, name, category, cover, gallery } = Astro.props;
 ---
 
-<article class="group block">
-  <div class={`placeholder-media ${tall ? 'aspect-[4/5]' : 'aspect-[4/3]'} w-full overflow-hidden`}>
-    <span class="relative z-10">Photography — {name}</span>
-  </div>
-  <div class="mt-3 grid grid-cols-[1fr_auto] gap-3">
-    <div>
-      <h3 class="display-tight text-4xl md:text-5xl">{name}</h3>
-      {description && <p class="mono-label mt-2 max-w-xl text-[0.75rem] text-ink/70">{description}</p>}
-    </div>
-    <span class="mono-label mt-1 shrink-0 text-[0.75rem]">{category}</span>
+<article
+  class="group cursor-pointer"
+  data-project-id={id}
+  data-gallery={JSON.stringify(gallery)}
+  data-name={name}
+  data-category={category}
+  role="button"
+  tabindex="0"
+  aria-label={`View ${name} gallery`}
+>
+  <div class="relative aspect-[4/3] overflow-hidden">
+    <img
+      src={cover}
+      alt={name}
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      loading="lazy"
+      draggable="false"
+    />
   </div>
 </article>

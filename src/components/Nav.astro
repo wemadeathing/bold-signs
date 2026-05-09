@@ -1,5 +1,5 @@
 ---
-const whatsappHref = 'https://wa.me/27000000000?text=Hi%20Bold%20Signs%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+const whatsappHref = 'https://wa.me/27727239667?text=Hi%20Bold%20Signs%2C%20I%27d%20like%20to%20discuss%20a%20project.';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
@@ -7,9 +7,11 @@ const links = [
 ];
 ---
 
-<header id="site-nav" class="fixed inset-x-0 top-0 z-50 text-ink transition-all duration-300">
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,backdrop-filter] duration-300">
   <nav class="container-wide flex min-h-[64px] items-center justify-between" aria-label="Primary navigation">
-    <a href="/" class="mono-label leading-none">BOLD SIGNS</a>
+    <a href="/" aria-label="Bold Signs — Home">
+      <img src="/images/logos/bold_signs_logo_black.svg" alt="Bold Signs" class="h-10 w-auto" />
+    </a>
 
     <div class="hidden items-center gap-8 md:flex">
       {links.map((link) => (
@@ -26,16 +28,16 @@ const links = [
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
-      <span>Menu</span>
+      <span id="menu-label">Menu</span>
     </button>
   </nav>
 
-  <div id="mobile-menu" class="pointer-events-none fixed inset-0 z-[-1] flex translate-y-[-8px] flex-col justify-center bg-ink px-4 text-paper opacity-0 transition duration-300 md:hidden" hidden>
+  <div id="mobile-menu" class="pointer-events-none fixed inset-0 z-[-1] flex translate-y-[-8px] flex-col justify-center bg-paper px-4 text-ink opacity-0 transition duration-300 md:hidden" hidden>
     <div class="space-y-8">
       {links.map((link) => (
-        <a class="display-tight block text-[5rem]" href={link.href}>{link.label}</a>
+        <a class="display-tight block text-[4rem]" href={link.href}>{link.label}</a>
       ))}
-      <a class="button button-gold mt-8 w-full" href={whatsappHref}>Let's Talk</a>
+      <a class="button button-dark mt-8 w-full" href={whatsappHref}>Let's Talk</a>
     </div>
   </div>
 </header>
@@ -58,6 +60,7 @@ const links = [
     toggle.setAttribute('aria-label', 'Open menu');
     menu.classList.add('pointer-events-none', 'translate-y-[-8px]', 'opacity-0');
     document.documentElement.classList.remove('overflow-hidden');
+    document.getElementById('menu-label')!.textContent = 'Menu';
     window.setTimeout(() => menu.setAttribute('hidden', ''), 300);
   };
 
@@ -69,6 +72,7 @@ const links = [
       toggle.setAttribute('aria-label', 'Close menu');
       menu.classList.remove('pointer-events-none', 'translate-y-[-8px]', 'opacity-0');
       document.documentElement.classList.add('overflow-hidden');
+      document.getElementById('menu-label')!.textContent = '×';
     });
   };
 

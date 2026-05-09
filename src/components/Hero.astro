@@ -84,8 +84,8 @@ const cards = [
       const scale  = dist < SPREAD
         ? gsap.utils.mapRange(0, SPREAD, MAX_SCALE, 1, dist)
         : 1;
-      // Higher scale = higher z-index so hovered card always surfaces on top
-      gsap.to(card, { scale, zIndex: Math.round(scale * 10), duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
+      gsap.set(card, { zIndex: Math.round(scale * 10) });
+      gsap.to(card, { scale, duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
     });
   });
 

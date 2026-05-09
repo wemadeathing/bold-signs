@@ -14,7 +14,7 @@ export const services = [
     previewTitle: 'Signage Systems',
     description: 'Clear, confident signage that guides people and reinforces your brand at every touchpoint.',
     shortDescription: 'Directional systems with brand discipline.',
-    icon: 'route',
+    icon: 'signpost',
     image: '/images/services/signage.png',
   },
   {
@@ -23,7 +23,7 @@ export const services = [
     previewTitle: 'Fabrication',
     description: 'Clean finishes and strong builds using quality materials chosen to match your brand standards.',
     shortDescription: 'Quality materials, precise finishes.',
-    icon: 'tools',
+    icon: 'wrench',
     image: '/images/services/fabrication.png',
   },
   {
@@ -32,7 +32,7 @@ export const services = [
     previewTitle: 'Installation',
     description: 'Precise and professional execution. Done properly, with care and attention.',
     shortDescription: 'Professional execution on site.',
-    icon: 'bolt',
+    icon: 'settings',
     image: '/images/services/install.png',
   },
   {

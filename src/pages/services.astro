@@ -7,14 +7,14 @@ import { services } from '../data/services';
 ---
 
 <BaseLayout
-  title="Bold Signs | Services | Signage Studio South Africa"
-  description="Explore Bold Signs services for brand translation, signage systems, fabrication, installation, and planning across South Africa."
+  title="Signage Services | Brand Design, Fabrication & Installation — Bold Signs Cape Town"
+  description="Bold Signs offers brand translation, custom signage systems, fabrication, and professional installation across Cape Town and South Africa. Design-led from start to finish."
   canonical="https://boldsigns.co.za/services/"
 >
   <section class="bg-paper pb-16 pt-28 md:pb-24 md:pt-36">
     <div class="container-narrow reveal">
       <p class="section-kicker mb-8">Services</p>
-      <h1 class="display-tight text-[clamp(4.8rem,15vw,13rem)]">
+      <h1 class="display-tight text-[clamp(3.2rem,10vw,8.5rem)]">
         We translate your brand into real-world experiences.
       </h1>
       <p class="mono-label mt-8 max-w-3xl text-ink/70">
@@ -28,13 +28,13 @@ import { services } from '../data/services';
       <div class="grid gap-0 overflow-hidden border-y border-ink/10">
         {services.map((service, index) => (
           <article class={`stagger-item grid gap-6 px-0 py-8 md:grid-cols-[112px_1fr] md:gap-10 md:px-4 ${index % 2 === 1 ? 'bg-warmWhite/35' : 'bg-transparent'}`}>
-            <div class="grid h-16 w-16 place-items-center rounded-full bg-gold/20 text-ink md:h-20 md:w-20">
+            <div class="grid h-16 w-16 place-items-center rounded-full bg-ink text-gold md:h-20 md:w-20">
               <Icon name={service.icon} class="h-8 w-8" />
             </div>
             <div class="max-w-4xl">
               <div class="flex items-center gap-4">
                 <span class="mono-label text-[0.75rem]">{String(index + 1).padStart(2, '0')}</span>
-                <h2 class="display-tight text-4xl md:text-6xl">{service.title}</h2>
+                <h2 class="display-tight text-3xl md:text-5xl">{service.title}</h2>
               </div>
               <p class="mono-label mt-5 max-w-3xl text-[0.75rem] text-ink/70">{service.description}</p>
             </div>

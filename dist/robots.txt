@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://boldsigns.co.za/sitemap.xml

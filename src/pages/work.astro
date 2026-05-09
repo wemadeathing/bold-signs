@@ -1,24 +1,170 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkGrid from '../components/WorkGrid.astro';
 import CTASection from '../components/CTASection.astro';
+import { workImages } from '../data/work-images';
 ---
 
 <BaseLayout
-  title="Bold Signs | Work | Signage Studio South Africa"
-  description="View selected Bold Signs projects, including office signage, retail rollouts, wayfinding systems, and brand signage in South Africa."
+  title="Signage Work & Portfolio | Bold Signs Cape Town"
+  description="Browse Bold Signs project portfolio — retail signage, office branding, vehicle graphics, wayfinding systems, and vinyl installations across South Africa."
   canonical="https://boldsigns.co.za/work/"
 >
-  <section class="bg-paper pb-12 pt-28 md:pb-16 md:pt-36">
-    <div class="container-narrow reveal text-center">
-      <p class="section-kicker mb-8">Work</p>
-      <h1 class="display-tight text-[clamp(5rem,18vw,15rem)]">Selected Projects</h1>
-      <p class="mono-label mx-auto mt-8 max-w-2xl text-ink/70">
-        Design-led signage for brands that care about the details.
-      </p>
+  <section class="bg-paper pb-6 pt-28 md:pt-36">
+    <div class="container-wide">
+      <p class="section-kicker mb-5 text-ink/50">Work</p>
+      <h1 class="display-tight text-[clamp(3.4rem,12vw,10rem)]">Selected Work</h1>
     </div>
   </section>
 
-  <WorkGrid preview={false} />
+  <section class="bg-paper pb-20 pt-8">
+    <div class="container-wide">
+      <div id="work-grid" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {workImages.map((src, i) => (
+          <div
+            class="work-image group cursor-pointer overflow-hidden"
+            data-index={i}
+            data-src={src}
+            role="button"
+            tabindex="0"
+            aria-label="View image"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-ink/5">
+              <img
+                src={src}
+                alt="Bold Signs project"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading={i < 6 ? 'eager' : 'lazy'}
+                draggable="false"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-[600] flex flex-col bg-ink opacity-0 pointer-events-none"
+    hidden
+    aria-modal="true"
+    role="dialog"
+    aria-label="Image viewer"
+  >
+    <div class="flex items-center justify-between px-6 py-4">
+      <span id="lb-counter" class="mono-label text-[0.65rem] text-paper/40"></span>
+      <button id="lb-close" class="mono-label grid h-11 w-11 place-items-center text-paper/60 hover:text-paper" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="relative flex flex-1 items-center justify-center px-4 pb-4">
+      <button id="lb-prev" class="absolute left-4 z-10 grid h-12 w-12 place-items-center text-paper/50 hover:text-paper md:left-8" aria-label="Previous">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <img id="lb-img" src="" alt="Bold Signs project" class="max-h-full max-w-full object-contain" draggable="false" />
+
+      <button id="lb-next" class="absolute right-4 z-10 grid h-12 w-12 place-items-center text-paper/50 hover:text-paper md:right-8" aria-label="Next">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
   <CTASection headline="Let's build your next project." />
 </BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── ScrollTrigger.batch() stagger ─────────────────────────────────────────
+  gsap.set('.work-image', { opacity: 0, y: 50, scale: 0.97 });
+
+  ScrollTrigger.batch('.work-image', {
+    start: 'top 92%',
+    onEnter: (elements) => {
+      gsap.to(elements, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+        overwrite: true,
+      });
+    },
+    once: true,
+  });
+
+  // ── Lightbox ──────────────────────────────────────────────────────────────
+  const lightbox = document.getElementById('lightbox') as HTMLElement;
+  const lbImg    = document.getElementById('lb-img')    as HTMLImageElement;
+  const lbClose  = document.getElementById('lb-close')  as HTMLButtonElement;
+  const lbPrev   = document.getElementById('lb-prev')   as HTMLButtonElement;
+  const lbNext   = document.getElementById('lb-next')   as HTMLButtonElement;
+  const lbCounter = document.getElementById('lb-counter') as HTMLElement;
+
+  const images = Array.from(document.querySelectorAll<HTMLElement>('.work-image'));
+  const srcs   = images.map((el) => el.dataset.src ?? '');
+  let current  = 0;
+
+  function showImage(index: number, direction: 1 | -1 = 1) {
+    current = (index + srcs.length) % srcs.length;
+    lbCounter.textContent = `${current + 1} / ${srcs.length}`;
+
+    gsap.fromTo(lbImg,
+      { opacity: 0, x: direction * 40 },
+      { opacity: 1, x: 0, duration: 0.35, ease: 'power2.out' }
+    );
+    lbImg.src = srcs[current];
+  }
+
+  function openLightbox(index: number) {
+    lightbox.removeAttribute('hidden');
+    requestAnimationFrame(() => {
+      gsap.to(lightbox, { opacity: 1, duration: 0.3, ease: 'power2.out',
+        onStart: () => lightbox.classList.remove('pointer-events-none') });
+    });
+    document.documentElement.classList.add('overflow-hidden');
+    showImage(index);
+  }
+
+  function closeLightbox() {
+    gsap.to(lightbox, { opacity: 0, duration: 0.25, ease: 'power2.in',
+      onComplete: () => {
+        lightbox.setAttribute('hidden', '');
+        lightbox.classList.add('pointer-events-none');
+      }
+    });
+    document.documentElement.classList.remove('overflow-hidden');
+  }
+
+  images.forEach((el, i) => {
+    el.addEventListener('click', () => openLightbox(i));
+    el.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); }
+    });
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', () => showImage(current - 1, -1));
+  lbNext.addEventListener('click', () => showImage(current + 1, 1));
+
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hasAttribute('hidden')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  showImage(current - 1, -1);
+    if (e.key === 'ArrowRight') showImage(current + 1, 1);
+  });
+</script>
