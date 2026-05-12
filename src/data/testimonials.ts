@@ -6,15 +6,10 @@ export const testimonials = [
     company: "",
   },
   {
-    quote: "Ronnie and the team brought real design thinking to our retail rollout. The precision and care in execution was evident in every sign.",
-    name: "James K.",
-    role: "Head of Marketing",
-    company: "Client Company",
+    quote: "Working with BoldSigns was an excellent experience from start to finish. They handled our vehicle wrap with professionalism, attention to detail, and great quality workmanship. The final result looks outstanding and has definitely elevated the image of Regend Services on the road. We are very happy with the service and would confidently recommend BoldSigns to anyone looking for high-quality branding and vehicle graphics.",
+    name: "Reyghana Salie",
+    role: "Owner",
+    company: "Regent Services",
   },
-  {
-    quote: "Working with Bold Signs felt like working with a design studio, not a sign company. That's exactly what we needed.",
-    name: "Sarah L.",
-    role: "Operations Director",
-    company: "Client Company",
-  },
+  
 ];

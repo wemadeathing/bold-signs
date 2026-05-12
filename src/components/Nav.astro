@@ -1,5 +1,5 @@
 ---
-const whatsappHref = 'https://wa.me/27727239667?text=Hi%20Bold%20Signs%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+const whatsappHref = 'https://wa.me/27717523991?text=Hi%20Bold%20Signs%2C%20I%27d%20like%20to%20discuss%20a%20project.';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
@@ -31,16 +31,16 @@ const links = [
       <span id="menu-label">Menu</span>
     </button>
   </nav>
-
-  <div id="mobile-menu" class="pointer-events-none fixed inset-0 z-[-1] flex translate-y-[-8px] flex-col justify-center bg-paper px-4 text-ink opacity-0 transition duration-300 md:hidden" hidden>
-    <div class="space-y-8">
-      {links.map((link) => (
-        <a class="display-tight block text-[4rem]" href={link.href}>{link.label}</a>
-      ))}
-      <a class="button button-dark mt-8 w-full" href={whatsappHref}>Let's Talk</a>
-    </div>
-  </div>
 </header>
+
+<div id="mobile-menu" class="pointer-events-none fixed inset-0 z-40 flex translate-y-[-8px] flex-col justify-center bg-paper px-6 text-ink opacity-0 transition duration-300 md:hidden" hidden>
+  <div class="space-y-8">
+    {links.map((link) => (
+      <a class="display-tight block text-[4rem]" href={link.href}>{link.label}</a>
+    ))}
+    <a class="button button-dark mt-8 w-full" href={whatsappHref}>Let's Talk</a>
+  </div>
+</div>
 
 <script>
   const nav = document.getElementById('site-nav');

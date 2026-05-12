@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 import bossImg from '../assets/images/work/boss-burgers-vehicle-wrap-cape-town.png';
+import regendImg from '../assets/images/work/regend-services-van-vehicle-wrap-cape-town.jpg';
 import cottonImg from '../assets/images/work/cotton-on-retail-fascia-signage-cape-town.png';
 import chateauImg from '../assets/images/work/chateau-gateaux-large-format-wall-mural.png';
 import officeGlassImg from '../assets/images/work/office-glass-wayfinding-signage-cape-town.png';
@@ -21,6 +22,7 @@ import leafmoreImg from '../assets/images/work/58-on-leafmore-brushed-steel-sign
 
 export const workImages: ImageMetadata[] = [
   bossImg,
+  regendImg,
   cottonImg,
   chateauImg,
   officeGlassImg,
